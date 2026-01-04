@@ -1,5 +1,36 @@
 # ----------------- Implementation (TODO) -----------------
 # TODO: Implement the method below.
+
+def group_by_prefix(words, n)
+  # Validação dos argumentos
+  unless words.is_a?(Array)
+    raise ArgumentError, "words deve ser um Array"
+  end
+  unless n.is_a?(Integer) && n > 0
+    raise ArgumentError, "n deve ser um Inteiro maior que zero"
+  end
+
+  groups = {} # Hash para agrupar por prefixo (minúsculo), preservando ordem de inserção
+
+  words.each do |w|
+    # Ignorar qualquer elemento que não seja String
+    next unless w.is_a?(String)
+    # Ignorar palavras menores que n
+    next if w.length < n
+
+    # Prefixo normalizado (case-insensitive)
+    prefix = w[0, n].downcase
+
+    # Inicializa e adiciona preservando forma original
+    groups[prefix] ||= []
+    groups[prefix] << w
+  end
+
+  # Retorna apenas os arrays (grupos), mantendo ordem de primeira ocorrência de prefixos
+  groups.values
+end
+
+
 # ----------------- Color helpers -----------------
 def green(t)  = "\e[32m#{t}\e[0m"
 def red(t)    = "\e[31m#{t}\e[0m"
